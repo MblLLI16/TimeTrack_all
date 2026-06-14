@@ -1,0 +1,47 @@
+server:
+  forward-headers-strategy: native
+  port: 8080
+spring:
+  application:
+    name: auth-server
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+  sql:
+    init:
+      mode: always
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://${POSTGRES_ADDRESS:localhost}:${POSTGRES_PORT:5433}/Time-tracker-auth
+    username: ${POSTGRES_USERNAME:root}
+    password: ${POSTGRES_PASSWORD:123}
+  jpa:
+    openInView: true
+    show-sql: false
+    generateDdl: true
+    database: postgresql
+    databasePlatform: org.hibernate.dialect.PostgreSQLDialect
+    properties:
+      hibernate:
+        enable_lazy_load_no_trans: true
+  main:
+    allow-circular-references: true
+eureka:
+  instance:
+    hostname: localhost
+    prefer-ip-address: true
+  client:
+    serviceUrl:
+      defaultZone: http://${EUREKA_ADDRESS:localhost}:8761/eureka
+      instance:
+        preferIpAddress: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+

@@ -1,0 +1,52 @@
+server:
+  forward-headers-strategy: native
+  port: 8081
+spring:
+  application:
+    name: main-server
+  sql:
+    init:
+      mode: always
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://${POSTGRES_ADDRESS:localhost}:${POSTGRES_PORT:5434}/Time-tracker
+    username: ${POSTGRES_USERNAME:root}
+    password: ${POSTGRES_PASSWORD:123}
+  jpa:
+    openInView: true
+    show-sql: false
+    generateDdl: true
+    database: postgresql
+    databasePlatform: org.hibernate.dialect.PostgreSQLDialect
+    properties:
+      hibernate:
+        enable_lazy_load_no_trans: true
+  boot:
+    admin:
+      context-path: /admin-ui
+      ui:
+        public-url: /admin-ui/
+  main:
+    allow-circular-references: true
+  cloud:
+    cloud:
+      openfeign:
+        circuitbreaker:
+          enabled: true
+eureka:
+  instance:
+    hostname: localhost
+    preferIpAddress: true
+  client:
+    serviceUrl:
+      defaultZone: http://${EUREKA_ADDRESS:localhost}:8761/eureka
+      instance:
+        preferIpAddress: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always

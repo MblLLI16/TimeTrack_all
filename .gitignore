@@ -1,0 +1,52 @@
+# ===== Secrets / credentials =====
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+
+# ===== Node / Frontend (TimeTrack_Front) =====
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ===== Java / Spring (TimeTracker_pr) =====
+target/
+*.class
+*.jar
+!**/gradle/wrapper/*.jar
+.gradle/
+build/
+hs_err_pid*
+
+# ===== .NET / WinForms (TimeTrack_Desktop) =====
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+*.cache
+.vs/
+
+# ===== IDE =====
+.idea/
+*.iml
+.vscode/
+
+# ===== OS =====
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# ===== Logs =====
+*.log
+logs/

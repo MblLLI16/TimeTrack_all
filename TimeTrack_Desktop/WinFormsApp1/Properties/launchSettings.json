@@ -1,0 +1,16 @@
+{
+  "profiles": {
+    "TimeTracker": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "ENVIRONMENT": "Production"
+      }
+    },
+    "TimeTracker-dev": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "ENVIRONMENT": "Development"
+      }
+    }
+  }
+}

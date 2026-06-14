@@ -1,0 +1,103 @@
+version: '3.8'
+
+services:
+  postgresmainservice:
+    image: mirror.gcr.io/postgres:latest
+    hostname: postgresmainservice
+    container_name: my-postgres
+    restart: always
+    environment:
+      - POSTGRES_DB=Time-tracker
+      - POSTGRES_USER=root
+      - POSTGRES_PASSWORD=123
+    ports:
+      - "5434:5432"
+    volumes:
+      - pg-data-main:/var/lib/postgresql/data
+      - ./init-db-main.sh:/docker-entrypoint-initdb.d/init-db-main.sh
+    deploy:
+      resources:
+        limits:
+          memory: 2g
+          cpus: '0.5'
+        reservations:
+          memory: 1g
+
+  postgresauthservice:
+    image: mirror.gcr.io/postgres:latest
+    container_name: my-postgres-auth
+    restart: always
+    environment:
+      - POSTGRES_DB=Time-tracker-auth
+      - POSTGRES_USER=root
+      - POSTGRES_PASSWORD=123
+    ports:
+      - "5433:5432"
+    volumes:
+      - pg-data-auth:/var/lib/postgresql/data
+      - ./init-db-auth.sh:/docker-entrypoint-initdb.d/init-db-auth.sh
+    deploy:
+      resources:
+        limits:
+          memory: 2g
+          cpus: '0.5'
+        reservations:
+          memory: 1g
+
+  mainservice:
+    build:
+      context: ./MainService_TT
+    environment:
+      - POSTGRES_ADDRESS=postgresmainservice
+      - POSTGRES_PORT=5432
+      - POSTGRES_USERNAME=root
+      - POSTGRES_PASSWORD=123
+      - EUREKA_ADDRESS=eureka
+    depends_on:
+      - postgresmainservice
+      - eureka
+    links:
+      - postgresmainservice
+    ports:
+      - "8081:8081"
+psql -U postgres
+bash /docker-entrypoint-initdb.d/init-db-main.sh
+docker exec -it my-postgres psql -U root -d "Time-tracker"
+
+  auth:
+    build:
+      context: ./AuthorizationServer_TT
+    environment:
+      - POSTGRES_ADDRESS=postgresauthservice
+      - POSTGRES_PORT=5432
+      - POSTGRES_USERNAME=root
+      - POSTGRES_PASSWORD=123
+      - EUREKA_ADDRESS=eureka
+    depends_on:
+      - postgresauthservice
+      - eureka
+    links:
+      - postgresauthservice
+    ports:
+      - "8080:8080"
+
+  api:
+    build:
+      context: ./ApiGateway_TT
+    depends_on:
+      - eureka
+    environment:
+      - EUREKA_ADDRESS=eureka
+    ports:
+      - "8111:8111"
+
+  eureka:
+    hostname: eureka
+    build:
+      context: ./EurekaServer_TT
+    ports:
+      - "8761:8761"
+
+volumes:
+  pg-data-main:
+  pg-data-auth:

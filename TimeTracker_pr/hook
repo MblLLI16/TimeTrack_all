@@ -1,0 +1,4 @@
+git push production master
+
+sudo docker system prune -a --volumes
+

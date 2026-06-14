@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+service AuthService {
+  rpc SetAuth(AuthRequest) returns (AuthResponse);
+}
+
+message AuthRequest {
+  string data = 1;
+}
+
+message AuthResponse {
+  bool success = 1;
+}
